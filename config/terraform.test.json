@@ -1,0 +1,26 @@
+{
+  "SDEV": {
+    "URL": "https://terraform.dev.fr/api/v2/"
+  },
+  "SSIT": {
+    "URL": "https://terraform.ssit.fr/api/v2/"
+  },
+  "DSIT": {
+    "URL": "https://terraform.dsit.fr/api/v2/"
+  },
+  "SUAT": {
+    "URL": "https://terraform.suat.fr/api/v2/"
+  },
+  "DUAT": {
+    "URL": "https://terraform.duat.fr/api/v2/"
+  },
+  "LUAT": {
+    "URL": "https://terraform.luat.fr/api/v2/"
+  },
+  "SPRD": {
+    "URL": "https://terraform.sprd.fr/api/v2/"
+  },
+  "LPRD": {
+    "URL": "https://terraform.lprd.fr/api/v2/"
+  }
+}

@@ -1,0 +1,123 @@
+line-length = 120
+
+target-version = "py312"
+
+include = ["src/ei/cmpe/cmpe_api/**.py", "tests/**.py"]
+
+[lint]
+exclude = [
+    "tests/*", # Disable linting on test files, keep only the formatting part
+]
+select = ["ALL"]
+
+ignore = [
+    # Disabled rulesets
+    "CPY",     # Flake8-copyright - copyright header checks
+    "PTH",     # Flake8-use-pathlib - encourages pathlib over os.path
+    # Disabled rules
+    "ANN002",  # Requires type annotation for *args
+    "ANN003",  # Requires type annotation for **kwargs
+    "COM812",  # Use of trailing commas - Already enforced by the formatter
+    "D105",    # Missing docstring in magic method
+    "D212",    # Multi-line summary on first line - conflicts with Google convention (D213)
+    "FURB101", # Forces to use Pathlib to read files
+    "G004",    # Logging statement uses f-string
+    "TRY003",  # Avoid specifying long messages outside the exception class
+    "EM101",   # Exception must not use a string literal
+    "EM102",   # Exception must not use an f-string literal
+    "PERF401", # Use list comprehension to create a transformed list - Can cause readability issues
+    "SIM112",  # Use capitalized environment variable - Doesn't meets the EI environment variables naming
+    "TC001",   # Move application (first-party) import into a type-checking block
+    "TC002",   # Move third-party import into a type-checking block
+    "TC003",   # Move standard library import into a type-checking block
+    # FastAPI patterns
+    "B008",    # Function call in default argument - intentional FastAPI Depends() pattern
+    "FAST002", # FastAPI non-annotated dependency - style choice
+    # Project structure
+    "INP001",  # Implicit namespace package - intentional (ei/, ei/cmpe/ are namespace packages)
+    "RUF067",  # Non-empty __init__.py - intentional re-export pattern
+    "F403",    # Wildcard imports in __init__.py - intentional re-export pattern
+    "F405",    # Undefined names from wildcard imports - consequence of F403
+    # Comments & TODOs
+    "ERA001",  # Commented-out code - intentional
+    "FIX002",  # Line contains TODO
+    "TD002",   # Missing TODO author
+    "TD003",   # Missing TODO link
+    "TD004",   # Missing TODO colon
+    "TD006",   # Invalid TODO capitalisation
+    # Style / project conventions
+    "FBT001",  # Boolean positional argument type hint - common FastAPI pattern
+    "FBT002",  # Boolean default value positional argument - common FastAPI pattern
+    "RUF012",  # Mutable class default - SQLAlchemy Column() ORM pattern
+    "RSE102",  # Unnecessary parens on raise - style choice
+    "UP042",   # Replace StrEnum - style choice
+    "UP046",   # Non-PEP695 generic class - Python 3.12 syntax, too new
+    "S113",    # Request without timeout - project choice
+    "PLR6301", # No self-use - false positives on interface/abstract methods
+    "PLR0913", # Too many arguments - covered by max-args = 10
+    "PLR0917", # Too many positional arguments - covered by max-args = 10
+    "N818",    # Error suffix on exception name - project naming convention
+    "PLW2901", # Redefined loop variable - intentional in some patterns
+    "T201",    # Print statement - intentional in some cases
+    "T203",    # p-print statement - intentional in some cases
+    "TRY300",  # Try-consider-else - style choice
+    "TRY401",  # Verbose log message - style choice
+    "TRY002",  # Raise vanilla class - style choice
+    "TRY201",  # Verbose raise - style choice
+    "TRY400",  # Error instead of exception - style choice    
+    # To fix progressively
+    "ANN001",  # Missing type annotation for function argument
+    "ANN201",  # Missing return type for public function
+    "ANN202",  # Missing return type for private function
+    "ANN204",  # Missing return type for special method
+    "ANN206",  # Missing return type for class method
+    "ANN401",  # Use of Any type
+    "ARG001",  # Unused function argument
+    "ARG002",  # Unused method argument
+    "ARG003",  # Unused class method argument
+    "D100",    # Missing docstring in public module
+    "D101",    # Missing docstring in public class
+    "D102",    # Missing docstring in public method
+    "D103",    # Missing docstring in public function
+    "D104",    # Missing docstring in public package
+    "D107",    # Missing docstring in __init__
+    "D200",    # Unnecessary multiline docstring
+    "D205",    # Missing blank line after summary
+    "D415",    # Missing terminal punctuation in docstring
+    "DOC201",  # Missing Returns section in docstring
+    "DOC402",  # Missing Yields section in docstring
+    "DOC501",  # Missing Raises section in docstring
+    "RET504",  # Unnecessary assignment before return
+]
+
+extend-safe-fixes = [
+    "F401",  # Unused import - used in 'make format' to consider F401 as safe
+    "UP006", # non-pep585-annotation (List -> list, Dict -> dict, etc.)
+    "UP007", # non-pep604-annotation-union (Union[X, Y] -> X | Y)
+    "UP017", # datetime-timezone-utc (datetime.timezone.utc -> UTC)
+    "UP035", # deprecated-import (typing imports -> collections.abc)
+    "UP045", # non-pep604-annotation-optional (Optional[X] -> X | None)
+    "RUF022", # unsorted-dunder-all
+]
+
+preview = true # Uses preview mode for 'DOC' rules.
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[lint.per-file-ignores]
+"**/__init__.py" = [
+    "TID252", # Relative imports is allowed in __init__.py for re-export patterns
+]
+
+[lint.isort]
+known-first-party = ["ei.cmpe"]
+
+[lint.pylint]
+max-args = 10
+
+[lint.pydocstyle]
+convention = "google"
+
+[format]
+docstring-code-format = true 

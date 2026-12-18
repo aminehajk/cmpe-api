@@ -1,0 +1,40 @@
+{
+  "data": {
+    "id": "user-V3R563qtJNcExAkN",
+    "type": "users",
+    "attributes": {
+      "username": "admin",
+      "is-service-account": false,
+      "avatar-url": "https://www.gravatar.com/avatar/9babb00091b97b9ce9538c45807fd35f?s=100&d=mm",
+      "v2-only": false,
+      "is-site-admin": true,
+      "is-sso-login": false,
+      "email": "admin@hashicorp.com",
+      "unconfirmed-email": null,
+      "permissions": {
+        "can-create-organizations": true,
+        "can-change-email": true,
+        "can-change-username": true
+      }
+    },
+    "relationships": {
+      "authentication-tokens": {
+        "links": {
+          "related": "/api/v2/users/user-V3R563qtJNcExAkN/authentication-tokens"
+        }
+      },
+      "authenticated-resource": {
+        "data": {
+          "id": "user-V3R563qtJNcExAkN",
+          "type": "users"
+        },
+        "links": {
+          "related": "/api/v2/users/user-V3R563qtJNcExAkN"
+        }
+      }
+    },
+    "links": {
+      "self": "/api/v2/users/user-V3R563qtJNcExAkN"
+    }
+  }
+}

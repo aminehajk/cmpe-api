@@ -1,0 +1,16 @@
+{
+	"identifier": 1745,
+	"label": "Catalogue Infra Cloud Privé",
+	"originCode": "3P30",
+	"originLabel": "Catalogue Infra Cloud Privé",
+	"description": "Catalogue Infra Cloud Privé",
+	"typology": "INFO",
+	"structureType": "ORG",
+	"state": "active",
+	"levelIdentifier": 0,
+	"levelAxisIdentifier": 0,
+	"levelParentIdentifier": 0,
+	"children": [],
+	"members": [],
+	"contacts": []
+}

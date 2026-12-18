@@ -1,0 +1,71 @@
+{
+  "data": [
+    {
+      "id": "prov-kwt1cBiX2SdDz38w",
+      "type": "registry-providers",
+      "attributes": {
+        "name": "aws",
+        "namespace": "my-organization",
+        "created-at": "2021-04-07T19:01:18.528Z",
+        "updated-at": "2021-04-07T19:01:19.863Z",
+        "registry-name": "public",
+        "permissions": {
+          "can-delete": true
+        }
+      },
+      "relationships": {
+        "organization": {
+          "data": {
+            "id": "my-organization",
+            "type": "organizations"
+          }
+        }
+      },
+      "links": {
+        "self": "/api/v2/organizations/my-organization/registry-providers/public/my-organization/aws"
+      }
+    },
+    {
+      "id": "prov-PopQnMtYDCcd3PRX",
+      "type": "registry-providers",
+      "attributes": {
+        "name": "aurora",
+        "namespace": "my-organization",
+        "created-at": "2021-04-07T19:04:41.375Z",
+        "updated-at": "2021-04-07T19:04:42.828Z",
+        "registry-name": "public",
+        "permissions": {
+          "can-delete": true
+        }
+      },
+      "relationships": {
+        "organization": {
+          "data": {
+            "id": "my-organization",
+            "type": "organizations"
+          }
+        }
+      },
+      "links": {
+        "self": "/api/v2/organizations/my-organization/registry-providers/public/my-organization/aurora"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://app.terraform.io/api/v2/organizations/my-organization/registry-providers?page%5Bnumber%5D=1&page%5Bsize%5D=6",
+    "first": "https://app.terraform.io/api/v2/organizations/my-organization/registry-providers?page%5Bnumber%5D=1&page%5Bsize%5D=6",
+    "prev": null,
+    "next": "https://app.terraform.io/api/v2/organizations/my-organization/registry-providers?page%5Bnumber%5D=2&page%5Bsize%5D=6",
+    "last": "https://app.terraform.io/api/v2/organizations/my-organization/registry-providers?page%5Bnumber%5D=29&page%5Bsize%5D=6"
+  },
+  "meta": {
+    "pagination": {
+      "current-page": 1,
+      "page-size": 6,
+      "prev-page": null,
+      "next-page": 2,
+      "total-pages": 29,
+      "total-count": 169
+    }
+  }
+}

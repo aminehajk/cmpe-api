@@ -1,0 +1,90 @@
+---
+
+variables:
+  repoPipeline: internal-docker
+  component: "cmpe-api"
+  pipIndexUrl: "https://repo.cm-cic.fr/artifactory/api/pypi/all-pypi-dev/simple"
+  #"https://repo.cm-cic.fr/artifactory/api/pypi/external-pypi-pypiorg/simple"
+
+projectDefinition:
+  workflow:
+    name: 'OVH UX'
+  component: ${component}
+  deploy: false
+  log: TRACE
+
+build:
+  - docker_build_yaml@rhel9:
+      options:
+        log: INFO
+        timeout: 20
+      imageName: ${component}
+      baseImage:
+        repository: internal-docker-prd
+        imageName: pyth-py312-el9:2026.12.0
+      actions:
+        - type: "Env"
+          variables:
+            PIP_INDEX_URL: ${pipIndexUrl}
+            PIP_TRUSTED_HOST: "repo.cm-cic.fr"
+            PATH: "/tmp/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            PYTHONPATH: "src"
+        - type: "Wdir"
+          directory: "/tmp"
+        - type: "RpmSet"
+          label: "RPM packages"
+          rpmSet: 
+            repositories:
+              - name: external-rpm-sqltools
+                path:
+                  - "9/prod"
+                publicKey: "microsoft.pem"
+              - name: satellite
+            items:
+              - name: "unixODBC-2.3.11-1.rh.x86_64"
+              - name: "unixODBC-devel-2.3.11-1.rh.x86_64"
+              - name: "msodbcsql18-18.3.3.1-1.x86_64"
+            options:
+              installRoot: true
+        - type: "Copy"
+          source: "requirements.txt"
+          destination: "/tmp/requirements.txt"
+        - type: "Copy"
+          source: "pyproject.toml"
+          destination: "/tmp/pyproject.toml"
+        - type: "Copy"
+          source: "pdm.lock"
+          destination: "/tmp/pdm.lock"
+        - type: "Copy"
+          source: "README.md"
+          destination: "/tmp/README.md"
+        - type: "Copy"
+          source: "src/"
+          destination: "/tmp/src"
+        - type: "Copy"
+          source: "run.py"
+          destination: "/tmp/run.py"
+        - type: "Copy"
+          source: "alembic/"
+          destination: "/tmp/alembic"
+        - type: "Copy"
+          source: "alembic.ini"
+          destination: "/tmp/alembic.ini"
+        - type: "Run"
+          commands:
+            - "python3.12 --version"
+            - "python3.12 -m ensurepip --upgrade && python3.12 -m pip install --upgrade 'pip==24.3.1' virtualenv"
+            - "pip config set global.cert /etc/pki/tls/certs/ca-bundle.crt"
+            - "virtualenv -p python3.12 /tmp/.venv"
+            - "source /tmp/.venv/bin/activate"
+            - "pip install --no-cache-dir -r requirements.txt"
+      entrypoint: "python3.12"
+      entrypointArguments:
+        - "run.py"
+
+postBuild:
+  - docker_push@rhel9:
+      imageName: ${component}
+      repoPipeline: ${repoPipeline}
+
+...
